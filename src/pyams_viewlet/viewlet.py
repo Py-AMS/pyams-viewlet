@@ -174,7 +174,7 @@ class EmptyViewlet:
     def update(self):
         """See `IContentProvider` interface"""
 
-    def render(self):  # pylint: disable=no-self-use
+    def render(self, template_name=''):  # pylint: disable=no-self-use
         """See `IContentProvider` interface"""
         return ''
 

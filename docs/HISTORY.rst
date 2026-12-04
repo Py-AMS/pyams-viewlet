@@ -1,6 +1,11 @@
 Changelog
 =========
 
+3.0.0
+-----
+ - added support for Python 3.12 to 3.15 (3.13 is still the development platform)
+ - prepared for ZMI migration to MyAMS v3
+
 2.0.1
 -----
  - updated Buildout configuration

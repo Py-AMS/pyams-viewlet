@@ -88,7 +88,7 @@ We can then create a template to include this content provider:
     ...     _ = file.write("<div>${structure:provider:my-content}</div>")
 
     >>> from pyramid.renderers import render
-    >>> from pyramid.testing import DummyRequest
+    >>> from pyams_utils.testing import DummyRequest
 
     >>> request = DummyRequest()
 
@@ -233,7 +233,7 @@ We have to create and register viewlets for the manager:
     >>> class TextBox(EmptyViewlet):
     ...     __name__ = None
     ...     weight = 1
-    ...     def render(self):
+    ...     def render(self, template_name=''):
     ...         return '<div class="text">Text box!</div>'
     ...     def __repr__(self):
     ...         return '<TextBox object at %x>' % id(self)

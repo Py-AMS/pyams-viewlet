@@ -32,11 +32,9 @@ from zope.schema.fieldproperty import FieldProperty
 from pyams_template.template import get_view_template
 from pyams_utils.request import check_request
 from pyams_viewlet.interfaces import IViewlet, IViewletManager
-
+from pyams_viewlet.viewlet import register_viewlet
 
 __docformat__ = 'restructuredtext'
-
-from pyams_viewlet.viewlet import register_viewlet
 
 
 LOGGER = logging.getLogger('PyAMS (viewlet)')
@@ -142,6 +140,8 @@ class ViewletManager:
 
     def update(self):
         """See :py:class:`zope.contentprovider.interfaces.IContentProvider`"""
+        if self.__updated:
+            return
         registry = self.request.registry
         registry.notify(BeforeUpdateEvent(self, self.request))
         # check permission
@@ -159,7 +159,7 @@ class ViewletManager:
         self._update_viewlets()
         self.__updated = True
 
-    def render(self):
+    def render(self, template_name=''):
         """See :py:class:`zope.contentprovider.interfaces.IContentProvider`"""
         # Check for previous update
         if not self.__updated:
@@ -170,7 +170,10 @@ class ViewletManager:
         # Now render the view
         if self.template:
             return self.template(viewlets=self.viewlets)  # pylint: disable=not-callable
-        return '\n'.join([viewlet.render() for viewlet in self.viewlets])
+        return '\n'.join([
+            viewlet.render(template_name=template_name)
+            for viewlet in self.viewlets
+        ])
 
     def reset(self):
         """Reset viewlet manager status"""
